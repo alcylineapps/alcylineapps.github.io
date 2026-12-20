@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="ja"><head>
+<title>CELAENOTE — 鼻歌で作曲 / Humming Composer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="鼻歌を歌うだけで、音符・コード・伴奏つきのフレーズに。14ジャンル×6年代のアレンジ、声の音程補正、歌詞のせ、楽譜PDFとMIDIの書き出し。 / Hum a melody and get a song phrase with notes, chords and backing.">
+<meta property="og:title" content="CELAENOTE — 鼻歌が、曲になる。 / Hum it. Make it a song.">
+<meta property="og:description" content="鼻歌から伴奏・楽譜・MIDIまで。iPhone・iPad向けの作曲アプリ。">
+<meta property="og:image" content="https://alcylineapps.github.io/celaenote/ogp_ja.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#0A0D1F;--bg2:#1A1238;--panel:#151A33;--line:#2C3157;--text:#EEF0FA;--sub:#A6ABCB;--accent:#8CC7FF;--accent2:#DB9EFF}
+  *{box-sizing:border-box}
+  html{background:var(--bg2)}
+  body{margin:0;color:var(--text);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.8;
+       background:radial-gradient(1000px 520px at 75% -8%,#2A2060 0%,transparent 60%),linear-gradient(var(--bg) 0,var(--bg2) 1400px,var(--bg2) 100%);min-height:100vh}
+  header{padding:22px 20px 16px;border-bottom:1px solid var(--line)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;letter-spacing:.14em;font-size:20px}
+  .brand img{width:36px;height:36px;border-radius:9px}
+  nav.pages{display:flex;gap:14px;margin-left:auto;font-size:14px}
+  nav.pages a{color:var(--sub);text-decoration:none}
+  nav.pages a.on{color:var(--accent);font-weight:700}
+  .lang{display:flex;gap:8px;margin-top:14px}
+  .lang a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+  .lang a.on{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#0A0D1F}
+  main{padding:10px 0 50px}
+  h1{font-size:30px;margin:6px 0 2px;letter-spacing:.06em}
+  .catch{font-size:26px;font-weight:900;line-height:1.4;margin:18px 0 4px;background:linear-gradient(90deg,#A9D6FF,#E8B8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:19px;margin:36px 0 10px;padding-left:10px;border-left:4px solid var(--accent2)}
+  h3{font-size:16px;margin:0 0 4px}
+  p,li{font-size:15.5px}
+  ul{padding-left:1.3em}
+  a{color:var(--accent)}
+  .note{color:var(--sub);font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .hero img{width:120px;height:120px;border-radius:26px;box-shadow:0 10px 30px rgba(120,140,255,.3)}
+  .tag{color:var(--accent);font-weight:700}
+  .store{display:inline-block;margin-top:10px;padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none;color:#0A0D1F;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .shots{display:flex;gap:12px;overflow-x:auto;padding:8px 0 12px;scroll-snap-type:x mandatory}
+  .shots img{height:440px;border-radius:16px;scroll-snap-align:start;flex:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chips span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px;font-size:14px}
+  .safe{border-color:rgba(140,199,255,.45);background:linear-gradient(135deg,rgba(140,199,255,.10),var(--panel))}
+  footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--sub);font-size:13px;text-align:center}
+  footer a{color:var(--sub)}
+  [data-l]{display:none}
+  body.ja [data-l="ja"],body.en [data-l="en"]{display:block}
+  body.ja span[data-l="ja"],body.en span[data-l="en"]{display:inline}
+  @media (max-width:520px){.shots img{height:380px}.catch{font-size:23px}}
+</style>
+</head><body class="ja">
+<header><div class="wrap">
+ <div class="top"><a class="brand" href="./"><img src="icon.png" alt="">CELAENOTE</a>
+  <nav class="pages"><a href="./" class="on"><span data-l="ja">ホーム</span><span data-l="en">Home</span></a><a href="support.html"><span data-l="ja">サポート</span><span data-l="en">Support</span></a><a href="privacy.html"><span data-l="ja">プライバシー</span><span data-l="en">Privacy</span></a></nav></div>
+ <div class="lang"><a href="#ja" id="lj" class="on">日本語</a><a href="#en" id="le">English</a></div>
+</div></header>
+<main class="wrap">
+
+<div data-l="ja">
+<div class="hero"><img src="icon.png" alt=""><div><h1>CELAENOTE</h1><div class="tag">ケラエノート — 鼻歌で作曲</div>
+<p class="note">iPhone・iPad／日本語・英語</p>
+<a class="store" href="https://apps.apple.com/app/id6846766414">App Store で見る</a></div></div>
+<div class="catch">鼻歌が、曲になる。</div>
+<p>思いついたメロディを、鼻歌のまま曲のフレーズに。CELAENOTE は、鼻歌を録るだけで音符・キー・テンポを読み取り、ずれた音程を補正して、伴奏つきのフレーズに仕上げる作曲アプリです。楽器が弾けなくても、楽譜が読めなくても大丈夫です。</p>
+<div class="shots"><img src="shots/ja_1.jpg" alt="鼻歌が、曲になる。"><img src="shots/ja_2.jpg" alt="14ジャンル×6年代"><img src="shots/ja_3.jpg" alt="タップで直せる五線譜"><img src="shots/ja_4.jpg" alt="自分の声を、自然に補正"><img src="shots/ja_5.jpg" alt="フレーズをつないで1曲に"><img src="shots/ja_6.jpg" alt="音源・楽譜PDF・MIDIで書き出し"></div>
+<h2>できること</h2>
+<div class="grid">
+<div class="card"><h3>🎙 鼻歌を録る</h3><p>メトロノームとカウントイン付き。録音感度は静かな所・にぎやかな所に合わせて選べます。ほかのアプリで録った音声も読み込めます。</p></div>
+<div class="card"><h3>🎼 自動で音符とコードに</h3><p>音程・リズム・キーを読み取り、ずれた音を音階に合わせて補正。メロディに合うコード進行も自動でつけます。</p></div>
+<div class="card"><h3>🎹 14ジャンル×6年代の伴奏</h3><p>1970〜2020年代まで、年代ごとの音色とリズムで鳴らし分け。アレンジ案A/B/Cで別のコード進行も試せます。</p></div>
+<div class="card"><h3>✏️ タップで直せる五線譜</h3><p>音符の高さ・長さ・位置を直したり、コード名をタップして合う候補から差し替えたり。移調もかんたん。</p></div>
+<div class="card"><h3>🎤 自分の声を作品に</h3><p>ビブラートやしゃくりを残したまま自然に音程補正。ケロケロ、上下のハモリ、リバーブ、エコーも。</p></div>
+<div class="card"><h3>📝 歌詞メモ</h3><p>思いついた歌詞をメモして、メロディに乗せられます。音符の下に1音ずつ並び、文字数の過不足もひと目で分かります。</p></div>
+<div class="card"><h3>🔗 つなげて1曲に</h3><p>イントロ・Aメロ・Bメロ・サビなどを並べて1曲に。キーとテンポは自動でそろい、録った声もテンポに合わせて伸び縮みします。</p></div>
+<div class="card"><h3>📤 書き出し</h3><p>音源（M4A／WAV）、楽譜PDF、MIDI。つなげた1曲まるごとの楽譜PDFとMIDIも。GarageBand などへそのまま渡せます。</p></div>
+</div>
+<h2>ジャンル</h2>
+<div class="chips"><span>POPS</span><span>J-POP</span><span>ROCK</span><span>ロックンロール</span><span>JAZZ</span><span>ボサノバ</span><span>レゲエ</span><span>オーケストラ</span><span>インド</span><span>バラード</span><span>ファンク/R&amp;B</span><span>EDM/ダンス</span><span>ヒップホップ</span><span>シティポップ</span></div>
+<p class="note">それぞれ 1970年代・1980年代・1990年代・2000年代・2010年代・2020年代 の味付けで鳴らせます。</p>
+<h2>安心して使える</h2>
+<div class="card safe"><ul>
+<li>アカウント登録なし、広告なし、アプリ内課金なし</li>
+<li>録音や曲は<b>端末の中だけ</b>に保存し、外部へ送信しません（通信を行いません）</li>
+<li>すべての音はアプリ内のシンセサイザーで作っています</li>
+</ul><p class="note">くわしくは <a href="privacy.html">プライバシーポリシー</a> をご覧ください。</p></div>
+<h2>Alcyline のアプリ</h2>
+<p>CELAENOTE は、暮らしや野外の「困った」を解決する実用アプリを作る Alcyline のアプリです。<a href="../">ほかのアプリを見る</a></p>
+</div>
+
+<div data-l="en">
+<div class="hero"><img src="icon.png" alt=""><div><h1>CELAENOTE</h1><div class="tag">Humming Composer</div>
+<p class="note">iPhone & iPad · English & Japanese</p>
+<a class="store" href="https://apps.apple.com/app/id6846766414">View on the App Store</a></div></div>
+<div class="catch">Hum it. Make it a song.</div>
+<p>Turn the melody in your head into a song phrase, just by humming it. CELAENOTE detects the notes, key and tempo of your humming, corrects off-pitch notes, and builds a phrase with chords and backing. No instrument or music reading needed.</p>
+<div class="shots"><img src="shots/en_1.jpg" alt="Hum it. Make it a song."><img src="shots/en_2.jpg" alt="14 genres × 6 eras"><img src="shots/en_3.jpg" alt="Edit right on the score"><img src="shots/en_4.jpg" alt="Natural pitch correction"><img src="shots/en_5.jpg" alt="Join phrases into a song"><img src="shots/en_6.jpg" alt="Export audio, PDF and MIDI"></div>
+<h2>Features</h2>
+<div class="grid">
+<div class="card"><h3>🎙 Record your humming</h3><p>Metronome and count-in, with sensitivity settings for quiet or noisy places. You can also import audio recorded in other apps.</p></div>
+<div class="card"><h3>🎼 Notes and chords, automatically</h3><p>Pitch, rhythm and key are detected for you, off-pitch notes snap to the scale, and chords that fit your melody are added.</p></div>
+<div class="card"><h3>🎹 14 genres × 6 eras</h3><p>From the 1970s to the 2020s, each era has its own sounds and grooves. Try arrangements A/B/C for other chord progressions.</p></div>
+<div class="card"><h3>✏️ Edit on the score</h3><p>Change a note's pitch, length or position, tap a chord name to pick another chord that fits, and transpose in a tap.</p></div>
+<div class="card"><h3>🎤 Your own voice</h3><p>Natural pitch correction that keeps your vibrato and scoops, plus hard tune, harmonies above and below, reverb and echo.</p></div>
+<div class="card"><h3>📝 Lyric memos</h3><p>Jot down lyrics and put them on your melodies. They line up under the notes, so you can see if there are too many or too few.</p></div>
+<div class="card"><h3>🔗 Join phrases into a song</h3><p>Line up intro, verse, pre-chorus and chorus. Key and tempo match automatically, and recorded vocals stretch to the tempo.</p></div>
+<div class="card"><h3>📤 Export</h3><p>Audio (M4A / WAV), a PDF score and MIDI — also for a whole joined song. Open your MIDI in GarageBand or any DAW.</p></div>
+</div>
+<h2>Genres</h2>
+<div class="chips"><span>Pop</span><span>J-POP</span><span>Rock</span><span>Rock 'n' Roll</span><span>Jazz</span><span>Bossa Nova</span><span>Reggae</span><span>Orchestra</span><span>Indian</span><span>Ballad</span><span>Funk/R&amp;B</span><span>EDM/Dance</span><span>Hip-Hop</span><span>City Pop</span></div>
+<p class="note">Each can be played in the style of the 1970s, 1980s, 1990s, 2000s, 2010s or 2020s.</p>
+<h2>Private and simple</h2>
+<div class="card safe"><ul>
+<li>No account, no ads, no in-app purchases</li>
+<li>Recordings and songs stay <b>on your device</b> and are never sent anywhere (the app does not use the network)</li>
+<li>All sounds are made by the built-in synthesizer</li>
+</ul><p class="note">See the <a href="privacy.html#en">Privacy Policy</a> for details.</p></div>
+<h2>Apps by Alcyline</h2>
+<p>CELAENOTE is made by Alcyline, a small independent studio making practical apps. <a href="../#en">See our other apps</a></p>
+</div>
+</main>
+<footer>CELAENOTE ・ Developed by Tadashi<br>© 2026 Alcyline ・ <a href="../">Alcyline のアプリ / Apps by Alcyline</a></footer>
+<script>
+  function setLang(){var en=location.hash==='#en'||(!location.hash&&!/^ja/i.test(navigator.language||''));
+    document.body.className=en?'en':'ja';document.documentElement.lang=en?'en':'ja';
+    document.getElementById('lj').className=en?'':'on';document.getElementById('le').className=en?'on':'';
+    document.querySelectorAll('nav.pages a').forEach(function(a){a.href=a.getAttribute('href').split('#')[0]+(en?'#en':'#ja')});}
+  window.addEventListener('hashchange',setLang);setLang();
+</script>
+</body></html>

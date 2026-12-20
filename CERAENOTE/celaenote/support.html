@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="ja"><head>
+<title>サポート｜CELAENOTE / Support</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#0A0D1F;--bg2:#1A1238;--panel:#151A33;--line:#2C3157;--text:#EEF0FA;--sub:#A6ABCB;--accent:#8CC7FF;--accent2:#DB9EFF}
+  *{box-sizing:border-box}
+  html{background:var(--bg2)}
+  body{margin:0;color:var(--text);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;line-height:1.8;
+       background:radial-gradient(1000px 520px at 75% -8%,#2A2060 0%,transparent 60%),linear-gradient(var(--bg) 0,var(--bg2) 1400px,var(--bg2) 100%);min-height:100vh}
+  header{padding:22px 20px 16px;border-bottom:1px solid var(--line)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;letter-spacing:.14em;font-size:20px}
+  .brand img{width:36px;height:36px;border-radius:9px}
+  nav.pages{display:flex;gap:14px;margin-left:auto;font-size:14px}
+  nav.pages a{color:var(--sub);text-decoration:none}
+  nav.pages a.on{color:var(--accent);font-weight:700}
+  .lang{display:flex;gap:8px;margin-top:14px}
+  .lang a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+  .lang a.on{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#0A0D1F}
+  main{padding:10px 0 50px}
+  h1{font-size:30px;margin:6px 0 2px;letter-spacing:.06em}
+  .catch{font-size:26px;font-weight:900;line-height:1.4;margin:18px 0 4px;background:linear-gradient(90deg,#A9D6FF,#E8B8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:19px;margin:36px 0 10px;padding-left:10px;border-left:4px solid var(--accent2)}
+  h3{font-size:16px;margin:0 0 4px}
+  p,li{font-size:15.5px}
+  ul{padding-left:1.3em}
+  a{color:var(--accent)}
+  .note{color:var(--sub);font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .hero img{width:120px;height:120px;border-radius:26px;box-shadow:0 10px 30px rgba(120,140,255,.3)}
+  .tag{color:var(--accent);font-weight:700}
+  .store{display:inline-block;margin-top:10px;padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none;color:#0A0D1F;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .shots{display:flex;gap:12px;overflow-x:auto;padding:8px 0 12px;scroll-snap-type:x mandatory}
+  .shots img{height:440px;border-radius:16px;scroll-snap-align:start;flex:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chips span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 12px;font-size:14px}
+  .safe{border-color:rgba(140,199,255,.45);background:linear-gradient(135deg,rgba(140,199,255,.10),var(--panel))}
+  footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--sub);font-size:13px;text-align:center}
+  footer a{color:var(--sub)}
+  [data-l]{display:none}
+  body.ja [data-l="ja"],body.en [data-l="en"]{display:block}
+  body.ja span[data-l="ja"],body.en span[data-l="en"]{display:inline}
+  @media (max-width:520px){.shots img{height:380px}.catch{font-size:23px}}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:700}
+  details p,details ul{margin:8px 0 2px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel);width:32%}
+  .mail{display:block;text-align:center;padding:14px;border-radius:16px;font-weight:800;font-size:1.05rem;color:#0A0D1F;text-decoration:none;background:linear-gradient(90deg,var(--accent),var(--accent2));margin:12px 0 6px}
+  .date{color:var(--sub);font-size:14px;font-weight:700}
+</style>
+</head><body class="ja">
+<header><div class="wrap">
+ <div class="top"><a class="brand" href="./"><img src="icon.png" alt="">CELAENOTE</a>
+  <nav class="pages"><a href="./"><span data-l="ja">ホーム</span><span data-l="en">Home</span></a><a href="support.html" class="on"><span data-l="ja">サポート</span><span data-l="en">Support</span></a><a href="privacy.html"><span data-l="ja">プライバシー</span><span data-l="en">Privacy</span></a></nav></div>
+ <div class="lang"><a href="#ja" id="lj" class="on">日本語</a><a href="#en" id="le">English</a></div>
+</div></header>
+<main class="wrap">
+<div data-l="ja">
+<h1>サポート</h1>
+<p>CELAENOTE をお使いいただきありがとうございます。困ったときは、まず下のよくある質問をご覧ください。</p>
+<h2>よくある質問</h2>
+<details><summary>鼻歌が音符にならない／「音程が見つかりませんでした」と出る</summary>
+<p>「ふ〜ん」「ら〜」など、はっきりした声で5秒以上歌ってみてください。小声のときは録音画面の録音感度を「静かな所」に、息や周りの音を拾うときは「にぎやかな所」にすると読み取りやすくなります。録音したあとでも、曲の画面の「この感度で鼻歌を読み取り直す」でやり直せます。</p></details>
+<details><summary>メトロノームのクリック音が録音に入る</summary>
+<p>イヤホンを使うと、クリック音が録音に入らず、より正確に読み取れます。スピーカーのままでも、クリック音は読み取りや声の加工のときに取り除くようにしています。</p></details>
+<details><summary>リズムがずれる・拍がおかしい</summary>
+<p>曲の画面の「拍の合わせ」のテンポを、歌ったときのテンポに合わせてください。音符の位置がまとめて整います。メトロノームを使って録ると、最初から正確になります。音符をタップして、←→で1つずつ動かすこともできます。</p></details>
+<details><summary>キーやコードが思っていたのと違う</summary>
+<p>五線譜の下の「キー」でキーとメジャー／マイナーを選び、「キーに合わせて音程を補正し直す」を押してください。コードは五線譜のコード名をタップすると、合う候補から選び直せます。アレンジ案 A／B／C でも別の進行を試せます。</p></details>
+<details><summary>歌詞が音符にうまく乗らない</summary>
+<p>日本語は1文字が1音符です（小さい「ゃゅょ」は前の文字とまとめます）。2文字を1つの音符に乗せたいときは（あい）のようにかっこでくくってください。英語は1単語が1音符で、hap-py のようにハイフンで区切ると音節ごとに乗ります。歌詞欄の下に、音符と歌詞の数の過不足が表示されます。</p></details>
+<details><summary>自分の声を伴奏に重ねたい</summary>
+<p>曲の画面の「メロディ」を「自分の声」または「両方」にしてください。「声の補正・加工」で、音程の補正の強さ、ケロケロ、ハモリ、リバーブ、エコーを調整できます。</p></details>
+<details><summary>「つなげる」で声が楽器に変わる・時間がかかる</summary>
+<p>テンポをそろえたとき、録った声は音程を変えずにテンポに合わせて伸び縮みします。パートが多いと作るのに時間がかかります（進み具合が表示されます）。</p></details>
+<details><summary>書き出したファイルはどこ？</summary>
+<p>書き出しボタンを押すと共有メニューが開きます。「ファイルに保存」でファイルアプリへ、またはメール・AirDrop・ほかのアプリへそのまま渡せます。MIDI は GarageBand などで開けます。</p></details>
+<details><summary>表示を英語（日本語）にしたい</summary>
+<p>「情報」タブの「言語 / Language」で、自動・日本語・English を選べます。</p></details>
+<details><summary>曲を消したい・機種変更でデータを移したい</summary>
+<p>曲は一覧で長押しして削除できます。データは端末の中だけに保存されるため、機種変更のときは端末のバックアップ（iCloud バックアップなど）から復元してください。大切な曲は、音源・楽譜PDF・MIDIに書き出して保存しておくと安心です。</p></details>
+<h2>お問い合わせ</h2>
+<p>解決しないときは、次のメールアドレスまでご連絡ください。お使いの機種、iOS／iPadOS のバージョン、起きたことをできるだけくわしく書いていただけると助かります。</p>
+<a class="mail" href="mailto:alcylineapps@gmail.com?subject=CELAENOTE%20%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">✉ alcylineapps@gmail.com</a>
+<p class="note">お返事まで数日いただくことがあります。運営：Alcyline</p>
+</div>
+<div data-l="en">
+<h1>Support</h1>
+<p>Thank you for using CELAENOTE. If something isn't working, please check the questions below first.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>My humming doesn't turn into notes / "No pitch was found"</summary>
+<p>Hum clearly (like "hmm" or "la") for at least 5 seconds. For soft humming, set the sensitivity on the recording screen to "Quiet place"; if breath or background noise is picked up, use "Noisy place". After recording, you can also try "Re-read the humming at this sensitivity" on the song screen.</p></details>
+<details><summary>The metronome click gets into the recording</summary>
+<p>Use earphones so the click is not recorded. Even with the speaker, the app removes the click when it reads notes and processes your voice.</p></details>
+<details><summary>The rhythm or beat is off</summary>
+<p>Set the "Beat grid" tempo on the song screen to the tempo you sang at; the notes will line up. Recording with the metronome makes this accurate from the start. You can also tap a note and move it with ← →.</p></details>
+<details><summary>The key or chords aren't what I expected</summary>
+<p>Choose the key and major/minor under the score, then tap "Re-correct pitches to the key". Tap a chord name on the score to pick another chord that fits, or try arrangements A/B/C.</p></details>
+<details><summary>Lyrics don't line up with the notes</summary>
+<p>In English, each word goes on one note; split words with hyphens (hap-py) to put one syllable per note. In Japanese, each character is one note. Wrap text in ( ) to put it on a single note. The lyrics box shows whether there are too many or too few syllables.</p></details>
+<details><summary>I want to use my own voice with the backing</summary>
+<p>Set "Melody" on the song screen to "My voice" or "Both". In "Voice correction & effects" you can adjust pitch correction, hard tune, harmonies, reverb and echo.</p></details>
+<details><summary>Joining takes a while</summary>
+<p>When tempos are matched, recorded vocals are stretched to the tempo without changing pitch. Songs with many parts take longer to render; progress is shown on screen.</p></details>
+<details><summary>Where are my exported files?</summary>
+<p>Tapping an export button opens the share sheet. Choose "Save to Files", or send it by Mail, AirDrop or to another app. MIDI files open in GarageBand and other DAWs.</p></details>
+<details><summary>How do I change the language?</summary>
+<p>In the About tab, choose Auto, 日本語 or English under "言語 / Language".</p></details>
+<details><summary>Deleting songs / moving to a new device</summary>
+<p>Long-press a song in the list to delete it. Data is stored only on your device, so restore from a device backup (such as iCloud Backup) when you move to a new device. Exporting important songs as audio, PDF or MIDI is a good way to keep them safe.</p></details>
+<h2>Contact</h2>
+<p>If your problem isn't solved, please email us. It helps if you include your device model, iOS/iPadOS version and what happened in as much detail as possible.</p>
+<a class="mail" href="mailto:alcylineapps@gmail.com?subject=CELAENOTE%20support">✉ alcylineapps@gmail.com</a>
+<p class="note">It may take a few days for us to reply. Operated by Alcyline.</p>
+</div>
+</main>
+<footer>CELAENOTE ・ Developed by Tadashi<br>© 2026 Alcyline ・ <a href="../">Alcyline のアプリ / Apps by Alcyline</a></footer>
+<script>
+  function setLang(){var en=location.hash==='#en'||(!location.hash&&!/^ja/i.test(navigator.language||''));
+    document.body.className=en?'en':'ja';document.documentElement.lang=en?'en':'ja';
+    document.getElementById('lj').className=en?'':'on';document.getElementById('le').className=en?'on':'';
+    document.querySelectorAll('nav.pages a').forEach(function(a){a.href=a.getAttribute('href').split('#')[0]+(en?'#en':'#ja')});}
+  window.addEventListener('hashchange',setLang);setLang();
+</script>
+</body></html>
