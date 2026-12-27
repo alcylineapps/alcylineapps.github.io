@@ -1,6 +1,6 @@
 {
  "ver": 1,
- "updated": "2026-12-03",
+ "updated": "2026-12-27",
  "deduction": [
   {
    "from": 2027,
@@ -49,6 +49,9 @@
    },
    "note": ""
   }
+ ],
+ "asset_rules": [
+  {"from": "2000-01-01", "expense_now": 100000, "lumpsum": 200000}
  ],
  "small_asset": [
   {
